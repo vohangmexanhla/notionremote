@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notion Remote OS — Hệ Thống Notion Cho Người Làm Remote</title>
+  <meta name="description"
+    content="Khóa học Notion đầu tiên tại Việt Nam thiết kế riêng cho Freelancer & VA. Setup trong 7 ngày — quản lý Client, Project, Invoice, Portfolio trong 1 workspace.">
+  <meta property="og:title" content="Notion Remote OS — Setup 1 lần, quản lý mọi thứ">
+  <meta property="og:description"
+    content="25+ video lessons, 7 template Pro, Notion AI, cộng đồng VN. Early Bird 599K.">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0D9488',
+            'primary-light': '#2DD4BF',
+            secondary: '#134E4A',
+            accent: '#EA580C',
+            'accent-light': '#FB923C',
+            dark: '#0F172A',
+            'dark-light': '#1E293B'
+          },
+          fontFamily: {
+            sans: ['Be Vietnam Pro', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse-soft {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.03);
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: -200% 0;
+      }
+
+      100% {
+        background-position: 200% 0;
+      }
+    }
+
+    .animate-up {
+      animation: fadeInUp .7s ease-out forwards;
+    }
+
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .btn-pulse:hover {
+      animation: pulse-soft 1s ease-in-out infinite;
+    }
+
+    .shimmer {
+      background: linear-gradient(90deg, transparent 30%, rgba(255, 255, 255, .15) 50%, transparent 70%);
+      background-size: 200% 100%;
+      animation: shimmer 2s infinite;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, .08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 3px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Accessibility: focus states */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid #0D9488;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* Accessibility: reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Cursor pointer on all interactive elements */
+    a,
+    button,
+    [role="button"] {
+      cursor: pointer;
+    }
+
+    /* Active state for CTA buttons */
+    .btn-pulse:active {
+      transform: scale(0.97);
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0D9488;
+      color: #fff;
+      padding: 8px 24px;
+      border-radius: 0 0 8px 8px;
+      z-index: 100;
+      font-weight: 600;
+      transition: top .2s;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased text-gray-800 bg-[#F0FDFA]">
+
+  <!-- Skip to main content link (Accessibility) -->
+  <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-md z-50 transition-shadow duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex justify-between items-center h-16">
+        <a href="#" class="text-xl font-bold text-primary">⚡ Remote OS</a>
+        <div class="hidden md:flex items-center space-x-6 text-sm font-medium">
+          <a href="#modules" class="text-gray-600 hover:text-primary">Nội dung</a>
+          <a href="#pricing" class="text-gray-600 hover:text-primary">Bảng giá</a>
+          <a href="#testimonials" class="text-gray-600 hover:text-primary">Đánh giá</a>
+          <a href="#faq" class="text-gray-600 hover:text-primary">FAQ</a>
+        </div>
+        <a href="#pricing"
+          class="bg-accent text-white px-5 py-2 rounded-lg font-semibold text-sm hover:bg-orange-700 shadow-sm">Đăng Ký
+          Ngay</a>
+        <button id="mobile-btn" class="md:hidden p-2 text-gray-600" aria-label="Mở menu" aria-expanded="false"
+          aria-controls="mobile-menu"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg></button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+      <div class="px-4 py-4 space-y-3">
+        <a href="#modules" class="block text-gray-600 font-medium">Nội dung</a>
+        <a href="#pricing" class="block text-gray-600 font-medium">Bảng giá</a>
+        <a href="#testimonials" class="block text-gray-600 font-medium">Đánh giá</a>
+        <a href="#faq" class="block text-gray-600 font-medium">FAQ</a>
+        <a href="#pricing" class="block bg-accent text-white text-center px-5 py-3 rounded-lg font-semibold">Đăng Ký
+          Ngay</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main id="main-content">
+
+    <!-- ===== HERO ===== -->
+    <section
+      class="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-to-br from-dark via-dark-light to-secondary overflow-hidden relative">
+      <div class="absolute inset-0 opacity-10"
+        style="background-image:radial-gradient(circle at 20% 50%, #2DD4BF 0%, transparent 50%), radial-gradient(circle at 80% 20%, #EA580C 0%, transparent 40%);">
+      </div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+        <div class="text-center max-w-4xl mx-auto">
+          <div
+            class="inline-flex items-center glass rounded-full px-4 py-2 mb-6 text-sm text-primary-light font-medium">
+            🎯 Khóa học Notion đầu tiên cho Remote Worker Việt Nam
+          </div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6">
+            Quản Lý <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-light to-accent-light">Toàn
+              Bộ</span> Công Việc Remote Trong 1 Notion
+          </h1>
+          <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+            Template sẵn bằng tiếng Việt. CRM, Invoice VNĐ, Time Tracking, Portfolio — setup trong 7 ngày. Hết mở 10 tab
+            mỗi sáng.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+            <a href="#pricing"
+              class="bg-accent hover:bg-orange-700 text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg shadow-accent/30 btn-pulse shimmer">
+              🚀 Đăng Ký Early Bird — 599K
+            </a>
+            <a href="#modules"
+              class="border-2 border-white/30 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/10">
+              Xem Nội Dung ↓
+            </a>
+          </div>
+          <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-400">
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-primary-light" fill="currentColor"
+                viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clip-rule="evenodd" />
+              </svg>25+ video tiếng Việt</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-primary-light" fill="currentColor"
+                viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clip-rule="evenodd" />
+              </svg>7 template Pro</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-primary-light" fill="currentColor"
+                viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clip-rule="evenodd" />
+              </svg>Hoàn tiền 30 ngày</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-primary-light" fill="currentColor"
+                viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clip-rule="evenodd" />
+              </svg>Truy cập trọn đời</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PAIN SECTION ===== -->
+    <section class="py-16 md:py-20 bg-gray-50">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-center mb-4 text-dark">😤 Nghe quen không?</h2>
+        <p class="text-center text-gray-500 mb-12 max-w-2xl mx-auto">Mỗi sáng mở laptop, 30 phút trôi qua chỉ để "ổn
+          định" — tab browser, Slack, Excel, Google Docs, Calendar...</p>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-xl p-6 border border-red-100 shadow-sm hover:shadow-md transition-shadow">
+            <div class="text-3xl mb-3">📂</div>
+            <h3 class="font-bold text-lg mb-2 text-dark">Mở 10+ tab mỗi sáng</h3>
+            <p class="text-gray-600">Trello + Google Docs + Excel + Calendar + Slack... 30 phút chỉ để biết hôm nay làm
+              gì.</p>
+          </div>
+          <div class="bg-white rounded-xl p-6 border border-red-100 shadow-sm hover:shadow-md transition-shadow">
+            <div class="text-3xl mb-3">⏰</div>
+            <h3 class="font-bold text-lg mb-2 text-dark">Quên deadline client</h3>
+            <p class="text-gray-600">Ghi ở Zalo, sticky note, Google Calendar — thông tin nằm khắp nơi. Mất client vì
+              "quên".</p>
+          </div>
+          <div class="bg-white rounded-xl p-6 border border-red-100 shadow-sm hover:shadow-md transition-shadow">
+            <div class="text-3xl mb-3">💸</div>
+            <h3 class="font-bold text-lg mb-2 text-dark">Không biết kiếm bao nhiêu</h3>
+            <p class="text-gray-600">Invoice tạo bằng Word, format tay. Cuối tháng mở Excel cộng từng dòng mới biết thu
+              nhập.</p>
+          </div>
+          <div class="bg-white rounded-xl p-6 border border-red-100 shadow-sm hover:shadow-md transition-shadow">
+            <div class="text-3xl mb-3">🤯</div>
+            <h3 class="font-bold text-lg mb-2 text-dark">Muốn dùng Notion nhưng...</h3>
+            <p class="text-gray-600">Mở ra thấy trang trắng. Không biết build gì, tổ chức sao. Xem YouTube 3 giờ vẫn
+              rối.</p>
+          </div>
+        </div>
+        <div class="mt-12 bg-gradient-to-r from-dark to-secondary rounded-xl p-8 text-center text-white">
+          <p class="text-lg font-medium mb-2">Sự khác biệt giữa freelancer "đuối" và freelancer "đỉnh"?</p>
+          <p class="text-2xl md:text-3xl font-extrabold">Không phải kỹ năng. Mà là <span class="text-primary-light">HỆ
+              THỐNG.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SOLUTION ===== -->
+    <section class="py-16 md:py-20 bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+        <p class="text-primary font-semibold mb-2">Có một cách tốt hơn...</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-dark mb-4">Giới thiệu: <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light">NOTION REMOTE OS</span>
+        </h2>
+        <p class="text-lg text-gray-600 mb-12 max-w-2xl mx-auto">Hệ thống Notion đầu tiên tại Việt Nam thiết kế riêng
+          cho Freelancer, VA và nhân viên Remote.</p>
+        <div class="grid md:grid-cols-3 gap-6 mb-12">
+          <div class="bg-teal-50 rounded-xl p-6 border border-teal-100">
+            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4 text-2xl">🇻🇳
+            </div>
+            <h3 class="font-bold mb-2 text-dark">100% Tiếng Việt</h3>
+            <p class="text-sm text-gray-600">Template, hướng dẫn, field name — tất cả bằng tiếng Việt. Invoice format
+              VNĐ.</p>
+          </div>
+          <div class="bg-teal-50 rounded-xl p-6 border border-teal-100">
+            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4 text-2xl">🎯
+            </div>
+            <h3 class="font-bold mb-2 text-dark">Thiết kế cho Remote</h3>
+            <p class="text-sm text-gray-600">Không phải "Notion chung chung". CRM client, billing, daily standup — cho
+              người làm remote.</p>
+          </div>
+          <div class="bg-teal-50 rounded-xl p-6 border border-teal-100">
+            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4 text-2xl">📋
+            </div>
+            <h3 class="font-bold mb-2 text-dark">Done-For-You</h3>
+            <p class="text-sm text-gray-600">Duplicate template, dùng ngay. Không cần build từ đầu. Tiết kiệm 50+ giờ.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5 MODULES ===== -->
+    <section id="modules" class="py-16 md:py-20 bg-gray-50">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-center mb-2 text-dark">Quy Trình 5 Module</h2>
+        <p class="text-center text-gray-500 mb-12">Từ trang trắng → hệ thống remote hoàn chỉnh trong 7 ngày</p>
+        <div class="space-y-4">
+          <div
+            class="bg-white rounded-xl p-6 border border-gray-200 hover:border-primary/40 hover:shadow-md transition-all flex gap-5 items-start">
+            <div
+              class="w-12 h-12 bg-primary text-white rounded-xl flex items-center justify-center font-bold text-lg flex-shrink-0">
+              1</div>
+            <div>
+              <h3 class="font-bold text-lg text-dark">Foundation — Setup Workspace</h3>
+              <p class="text-sm text-gray-600 mt-1">Sidebar, navigation, cấu trúc page chuẩn remote. Workspace sạch,
+                chuyên nghiệp, dễ tìm.</p>
+              <span class="text-xs text-primary font-medium mt-2 inline-block">📅 Ngày 1-2</span>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-xl p-6 border border-gray-200 hover:border-primary/40 hover:shadow-md transition-all flex gap-5 items-start">
+            <div
+              class="w-12 h-12 bg-primary text-white rounded-xl flex items-center justify-center font-bold text-lg flex-shrink-0">
+              2</div>
+            <div>
+              <h3 class="font-bold text-lg text-dark">Client OS — Quản Lý Khách Hàng</h3>
+              <p class="text-sm text-gray-600 mt-1">CRM database, communication log, onboarding checklist. Không bao giờ
+                quên thông tin client.</p>
+              <span class="text-xs text-primary font-medium mt-2 inline-block">📅 Ngày 3-4</span>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-xl p-6 border border-gray-200 hover:border-primary/40 hover:shadow-md transition-all flex gap-5 items-start">
+            <div
+              class="w-12 h-12 bg-primary text-white rounded-xl flex items-center justify-center font-bold text-lg flex-shrink-0">
+              3</div>
+            <div>
+              <h3 class="font-bold text-lg text-dark">Project OS — Quản Lý Dự Án</h3>
+              <p class="text-sm text-gray-600 mt-1">Task manager, Kanban board, deadline tracker, time tracking. Mỗi
+                project có timeline rõ ràng.</p>
+              <span class="text-xs text-primary font-medium mt-2 inline-block">📅 Ngày 5-6</span>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-xl p-6 border border-gray-200 hover:border-primary/40 hover:shadow-md transition-all flex gap-5 items-start">
+            <div
+              class="w-12 h-12 bg-primary text-white rounded-xl flex items-center justify-center font-bold text-lg flex-shrink-0">
+              4</div>
+            <div>
+              <h3 class="font-bold text-lg text-dark">Finance OS — Quản Lý Tài Chính</h3>
+              <p class="text-sm text-gray-600 mt-1">Invoice generator VNĐ, payment tracker, monthly report. Biết chính
+                xác ai đã trả, ai chưa.</p>
+              <span class="text-xs text-primary font-medium mt-2 inline-block">📅 Ngày 7</span>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-xl p-6 border border-gray-200 hover:border-primary/40 hover:shadow-md transition-all flex gap-5 items-start">
+            <div
+              class="w-12 h-12 bg-accent text-white rounded-xl flex items-center justify-center font-bold text-lg flex-shrink-0">
+              5</div>
+            <div>
+              <h3 class="font-bold text-lg text-dark">Growth OS — Phát Triển & Notion AI</h3>
+              <p class="text-sm text-gray-600 mt-1">Portfolio page, resume, SOPs, Notion AI automation. Tự động hóa task
+                lặp lại, thu hút client mới.</p>
+              <span class="text-xs text-primary font-medium mt-2 inline-block">📅 Tuần 2+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BENEFITS ===== -->
+    <section class="py-16 md:py-20 bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-center mb-12 text-dark">Sau 7 ngày, bạn sẽ...</h2>
+        <div class="grid md:grid-cols-2 gap-x-8 gap-y-6">
+          <div class="flex gap-4 items-start"><span class="text-2xl flex-shrink-0">☀️</span>
+            <div>
+              <h4 class="font-bold text-dark">Mở 1 nơi duy nhất mỗi sáng</h4>
+              <p class="text-sm text-gray-600 mt-1">Thấy ngay task hôm nay, deadline sắp tới, client cần phản hồi.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start"><span class="text-2xl flex-shrink-0">🔔</span>
+            <div>
+              <h4 class="font-bold text-dark">Không bao giờ quên deadline</h4>
+              <p class="text-sm text-gray-600 mt-1">Hệ thống tự nhắc trước 3 ngày. Client tin tưởng hơn.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start"><span class="text-2xl flex-shrink-0">💰</span>
+            <div>
+              <h4 class="font-bold text-dark">Biết chính xác thu nhập</h4>
+              <p class="text-sm text-gray-600 mt-1">Finance OS track từng đồng VNĐ. Ai đã trả, ai chưa.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start"><span class="text-2xl flex-shrink-0">⚡</span>
+            <div>
+              <h4 class="font-bold text-dark">Tạo invoice trong 2 phút</h4>
+              <p class="text-sm text-gray-600 mt-1">Duplicate template, tự fill thông tin client, gửi ngay.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start"><span class="text-2xl flex-shrink-0">🏆</span>
+            <div>
+              <h4 class="font-bold text-dark">Trông chuyên nghiệp hơn 90%</h4>
+              <p class="text-sm text-gray-600 mt-1">Client thấy hệ thống → sẵn sàng trả giá cao hơn.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start"><span class="text-2xl flex-shrink-0">🤖</span>
+            <div>
+              <h4 class="font-bold text-dark">Notion AI làm việc cho bạn</h4>
+              <p class="text-sm text-gray-600 mt-1">Tự tóm tắt meeting, viết email follow-up, tạo task.</p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-12 bg-gradient-to-r from-teal-50 to-blue-50 rounded-xl p-8 border border-teal-100">
+          <p class="text-center text-gray-600 italic">"Tưởng tượng 30 ngày nữa... Dashboard hiện rõ task, deadline,
+            invoice. Client khen chuyên nghiệp. Thu nhập tăng 20% vì không mất khách nữa."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section id="testimonials" class="py-16 md:py-20 bg-gray-50">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-center mb-12 text-dark">Họ đã thay đổi cách làm remote</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+            <div class="flex items-center gap-1 mb-3 text-yellow-400 text-sm">★★★★★</div>
+            <p class="text-gray-700 text-sm mb-4">"6 tháng nay chưa trễ deadline lần nào. Từ quản lý 3 client lên 8
+              client gọn gàng trong 1 workspace."</p>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold text-sm">
+                L</div>
+              <div>
+                <p class="font-semibold text-sm text-dark">Linh</p>
+                <p class="text-xs text-gray-500">Freelance Designer, HCM</p>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+            <div class="flex items-center gap-1 mb-3 text-yellow-400 text-sm">★★★★★</div>
+            <p class="text-gray-700 text-sm mb-4">"Finance OS giải quyết đúng vấn đề track time + invoice USD lẫn VNĐ.
+              Tiết kiệm ít nhất 6 giờ admin mỗi tháng."</p>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 bg-accent/20 rounded-full flex items-center justify-center text-accent font-bold text-sm">
+                H</div>
+              <div>
+                <p class="font-semibold text-sm text-dark">Hà</p>
+                <p class="text-xs text-gray-500">Virtual Assistant, Đà Nẵng</p>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+            <div class="flex items-center gap-1 mb-3 text-yellow-400 text-sm">★★★★★</div>
+            <p class="text-gray-700 text-sm mb-4">"Template dùng ngay, không phải tự build. Hệ thống rõ ràng hơn hẳn so
+              với tự mày mò Notion trên YouTube."</p>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold text-sm">
+                T</div>
+              <div>
+                <p class="font-semibold text-sm text-dark">Tuấn</p>
+                <p class="text-xs text-gray-500">Content Writer, Hà Nội</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRICING ===== -->
+    <section id="pricing" class="py-16 md:py-20 bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-center mb-2 text-dark">Chọn gói phù hợp</h2>
+        <p class="text-center text-gray-500 mb-12">Đầu tư 1 lần, dùng trọn đời. Hoàn tiền 30 ngày nếu không hài lòng.
+        </p>
+        <div class="grid md:grid-cols-3 gap-6 items-start">
+          <!-- Starter -->
+          <div class="bg-white rounded-2xl p-6 border-2 border-gray-200 hover:border-primary/40 transition-colors">
+            <h3 class="text-lg font-bold text-dark mb-1">🟢 Starter</h3>
+            <p class="text-sm text-gray-500 mb-4">7 Ngày Làm Chủ Notion</p>
+            <div class="mb-6"><span class="text-3xl font-extrabold text-dark">199K</span><span
+                class="text-gray-400 text-sm ml-1">/ 1 lần</span></div>
+            <ul class="space-y-3 text-sm mb-6">
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span>7 video lessons (2h)</li>
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span>3 template cơ bản</li>
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span>Truy cập trọn đời</li>
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span>Hoàn tiền 7 ngày</li>
+              <li class="flex items-start gap-2 text-gray-400"><span class="mt-0.5">✗</span>Notion AI Masterclass</li>
+              <li class="flex items-start gap-2 text-gray-400"><span class="mt-0.5">✗</span>Cộng đồng Telegram</li>
+            </ul>
+            <a href="#"
+              class="block text-center bg-gray-100 text-dark px-6 py-3 rounded-xl font-semibold hover:bg-gray-200 transition-colors">Chọn
+              Starter</a>
+          </div>
+          <!-- Pro -->
+          <div
+            class="bg-white rounded-2xl p-6 border-2 border-accent shadow-xl shadow-accent/10 relative transform md:scale-105">
+            <div
+              class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-accent text-white text-xs font-bold px-4 py-1 rounded-full">
+              ⭐ PHỔ BIẾN NHẤT</div>
+            <h3 class="text-lg font-bold text-dark mb-1">🔵 Pro</h3>
+            <p class="text-sm text-gray-500 mb-4">Remote OS Đầy Đủ</p>
+            <div class="mb-1"><span class="text-sm text-gray-400 line-through">799K</span></div>
+            <div class="mb-6"><span class="text-4xl font-extrabold text-accent">599K</span><span
+                class="text-gray-400 text-sm ml-1">/ Early Bird</span></div>
+            <ul class="space-y-3 text-sm mb-6">
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span><strong>25+ video</strong>
+                (8h+ nội dung)</li>
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span><strong>7 template
+                  Pro</strong> (CRM, Invoice...)</li>
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span>Notion AI Masterclass</li>
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span>Cộng đồng Telegram + Q&A
+              </li>
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span>Setup Express ⚡</li>
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span>Truy cập trọn đời</li>
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span>Hoàn tiền 30 ngày</li>
+            </ul>
+            <a href="#"
+              class="block text-center bg-accent text-white px-6 py-3.5 rounded-xl font-bold text-lg hover:bg-orange-700 shadow-lg shadow-accent/20 btn-pulse">🚀
+              Đăng Ký Pro — 599K</a>
+            <p class="text-center text-xs text-gray-400 mt-3">Hoặc trả 2 lần × 319K/tháng</p>
+          </div>
+          <!-- VIP -->
+          <div class="bg-white rounded-2xl p-6 border-2 border-gray-200 hover:border-primary/40 transition-colors">
+            <h3 class="text-lg font-bold text-dark mb-1">🟣 VIP</h3>
+            <p class="text-sm text-gray-500 mb-4">Pro + Coaching 1:1</p>
+            <div class="mb-6"><span class="text-3xl font-extrabold text-dark">2.997K</span><span
+                class="text-gray-400 text-sm ml-1">/ 1 lần</span></div>
+            <ul class="space-y-3 text-sm mb-6">
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span>Toàn bộ gói Pro</li>
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span><strong>1-on-1
+                  Call</strong> (60 phút)</li>
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span>Custom Template riêng</li>
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span>Priority Support 3 tháng
+              </li>
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span>Automation Guide</li>
+              <li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">✓</span>Hoàn tiền 30 ngày</li>
+            </ul>
+            <a href="#"
+              class="block text-center bg-dark text-white px-6 py-3 rounded-xl font-semibold hover:bg-gray-800 transition-colors">Chọn
+              VIP</a>
+            <p class="text-center text-xs text-gray-400 mt-3">Hoặc trả 3 lần × 1.049K/tháng</p>
+          </div>
+        </div>
+        <div class="mt-8 text-center text-sm text-gray-500">
+          <p>💳 Thanh toán: Chuyển khoản QR VietQR · MoMo · ZaloPay</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GUARANTEE ===== -->
+    <section class="py-12 bg-teal-50">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+        <div class="text-4xl mb-4">🛡️</div>
+        <h2 class="text-xl md:text-2xl font-bold text-dark mb-4">Cam Kết Hoàn Tiền 30 Ngày — Không Hỏi Lý Do</h2>
+        <p class="text-gray-600">Dùng thử 30 ngày. Không hài lòng → hoàn 100%, giữ toàn bộ template. Rủi ro = 0.</p>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section id="faq" class="py-16 md:py-20 bg-white">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-center mb-12 text-dark">Câu Hỏi Thường Gặp</h2>
+        <div class="space-y-3" id="faq-list">
+          <div class="bg-gray-50 rounded-xl overflow-hidden"><button
+              class="faq-btn w-full text-left p-5 font-semibold text-dark flex justify-between items-center hover:bg-gray-100 transition-colors"
+              aria-expanded="false"><span>Chưa biết Notion, có theo được không?</span><span
+                class="faq-icon text-xl text-gray-400" aria-hidden="true">+</span></button>
+            <div class="faq-content hidden px-5 pb-5 text-gray-600" role="region">Hoàn toàn được. Module 1 dạy từ đầu —
+              mở Notion, tạo page, hiểu cấu trúc. Bạn chỉ cần biết mở trình duyệt.</div>
+          </div>
+          <div class="bg-gray-50 rounded-xl overflow-hidden"><button
+              class="faq-btn w-full text-left p-5 font-semibold text-dark flex justify-between items-center hover:bg-gray-100 transition-colors"
+              aria-expanded="false"><span>Mất bao lâu setup xong?</span><span class="faq-icon text-xl text-gray-400"
+                aria-hidden="true">+</span></button>
+            <div class="faq-content hidden px-5 pb-5 text-gray-600" role="region">Setup Express: 2 giờ cho hệ thống cơ
+              bản. Lộ trình 5 module: 7 ngày (30-60 phút/ngày). Sau đó dùng cả đời.</div>
+          </div>
+          <div class="bg-gray-50 rounded-xl overflow-hidden"><button
+              class="faq-btn w-full text-left p-5 font-semibold text-dark flex justify-between items-center hover:bg-gray-100 transition-colors"
+              aria-expanded="false"><span>Template bằng VNĐ hay USD?</span><span class="faq-icon text-xl text-gray-400"
+                aria-hidden="true">+</span></button>
+            <div class="faq-content hidden px-5 pb-5 text-gray-600" role="region">100% VNĐ. Invoice, billing, report —
+              tất cả format VNĐ. Dễ dàng chuyển sang USD nếu làm client quốc tế.</div>
+          </div>
+          <div class="bg-gray-50 rounded-xl overflow-hidden"><button
+              class="faq-btn w-full text-left p-5 font-semibold text-dark flex justify-between items-center hover:bg-gray-100 transition-colors"
+              aria-expanded="false"><span>Khác gì khóa Notion miễn phí trên YouTube?</span><span
+                class="faq-icon text-xl text-gray-400" aria-hidden="true">+</span></button>
+            <div class="faq-content hidden px-5 pb-5 text-gray-600" role="region">YouTube dạy tính năng. Notion Remote
+              OS cho bạn HỆ THỐNG hoàn chỉnh: CRM, Invoice, Time Tracking, Portfolio — template sẵn, dùng ngay. Tiết
+              kiệm 50+ giờ tự build.</div>
+          </div>
+          <div class="bg-gray-50 rounded-xl overflow-hidden"><button
+              class="faq-btn w-full text-left p-5 font-semibold text-dark flex justify-between items-center hover:bg-gray-100 transition-colors"
+              aria-expanded="false"><span>Khác gì khóa 99K trên KhoaHocRe?</span><span
+                class="faq-icon text-xl text-gray-400" aria-hidden="true">+</span></button>
+            <div class="faq-content hidden px-5 pb-5 text-gray-600" role="region">Khóa 99K dạy Notion cơ bản. Notion
+              Remote OS thiết kế chuyên cho freelancer/VA: CRM client, billing VNĐ, SOP library, Notion AI automation.
+            </div>
+          </div>
+          <div class="bg-gray-50 rounded-xl overflow-hidden"><button
+              class="faq-btn w-full text-left p-5 font-semibold text-dark flex justify-between items-center hover:bg-gray-100 transition-colors"
+              aria-expanded="false"><span>Notion có phải trả phí không?</span><span
+                class="faq-icon text-xl text-gray-400" aria-hidden="true">+</span></button>
+            <div class="faq-content hidden px-5 pb-5 text-gray-600" role="region">Notion Free plan đủ cho mọi template.
+              Notion AI cần add-on $10/tháng — nhưng phần này là bonus, không bắt buộc.</div>
+          </div>
+          <div class="bg-gray-50 rounded-xl overflow-hidden"><button
+              class="faq-btn w-full text-left p-5 font-semibold text-dark flex justify-between items-center hover:bg-gray-100 transition-colors"
+              aria-expanded="false"><span>Thanh toán bằng gì?</span><span class="faq-icon text-xl text-gray-400"
+                aria-hidden="true">+</span></button>
+            <div class="faq-content hidden px-5 pb-5 text-gray-600" role="region">Chuyển khoản ngân hàng (QR VietQR),
+              MoMo, ZaloPay. Gói Pro trả 2 lần 319K×2. Không cần thẻ quốc tế.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FINAL CTA ===== -->
+    <section class="py-16 md:py-20 bg-gradient-to-br from-dark via-dark-light to-secondary text-white">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+        <h2 class="text-2xl md:text-3xl font-extrabold mb-6">Bạn Chọn Con Đường Nào?</h2>
+        <div class="grid sm:grid-cols-2 gap-6 mb-8 text-left">
+          <div class="glass rounded-xl p-6">
+            <p class="font-bold text-red-300 mb-2">❌ Con đường 1</p>
+            <p class="text-sm text-gray-300">Đóng tab. Ngày mai lại mở 10 tab, quên deadline, format invoice bằng Word.
+              6 tháng nữa — vẫn thế.</p>
+          </div>
+          <div class="glass rounded-xl p-6 border-primary-light/40">
+            <p class="font-bold text-primary-light mb-2">✅ Con đường 2</p>
+            <p class="text-sm text-gray-300">Đăng ký ngay. 7 ngày nữa có hệ thống remote hoàn chỉnh. Client khen chuyên
+              nghiệp. Stress ít hơn.</p>
+          </div>
+        </div>
+        <a href="#pricing"
+          class="inline-block bg-accent hover:bg-orange-700 text-white px-10 py-4 rounded-xl font-bold text-lg shadow-lg shadow-accent/30 btn-pulse shimmer mb-4">
+          🚀 Đăng Ký Ngay — Early Bird 599K
+        </a>
+        <p class="text-sm text-gray-400">🔒 QR VietQR · MoMo · ZaloPay · Hoàn tiền 30 ngày · Truy cập trọn đời</p>
+        <div class="mt-8 pt-6 border-t border-white/10 text-sm text-gray-400">
+          <p><strong>P.S.</strong> Mỗi ngày trì hoãn = mất ~1h admin thủ công. 30 ngày × 200K/h = 6 triệu — gấp 10 lần
+            giá khóa học.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-dark text-gray-400 py-10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+          <p class="text-sm font-semibold text-white">⚡ Notion Remote OS</p>
+          <div class="flex gap-6 text-sm">
+            <a href="#modules" class="hover:text-white">Nội dung</a>
+            <a href="#pricing" class="hover:text-white">Bảng giá</a>
+            <a href="#faq" class="hover:text-white">FAQ</a>
+          </div>
+          <p class="text-xs">© 2026 Notion Remote OS. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+  </main><!-- /main-content -->
+
+  <!-- ===== STICKY MOBILE CTA ===== -->
+  <div class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-gray-200 p-3 z-50 md:hidden">
+    <a href="#pricing" class="block text-center bg-accent text-white px-6 py-3.5 rounded-xl font-bold shadow-lg">🚀 Đăng
+      Ký — Early Bird 599K</a>
+  </div>
+
+  <script>
+    // Navbar scroll shadow
+    window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('shadow-md', window.scrollY > 20) });
+    // Mobile menu with ARIA
+    const mobileBtn = document.getElementById('mobile-btn'), mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => { const isHidden = mobileMenu.classList.toggle('hidden'); mobileBtn.setAttribute('aria-expanded', !isHidden); mobileBtn.setAttribute('aria-label', isHidden ? 'Mở menu' : 'Đóng menu') });
+    document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('click', () => { mobileMenu.classList.add('hidden'); mobileBtn.setAttribute('aria-expanded', 'false'); mobileBtn.setAttribute('aria-label', 'Mở menu') }));
+    // FAQ accordion with ARIA
+    document.querySelectorAll('.faq-btn').forEach(btn => { btn.addEventListener('click', () => { const c = btn.nextElementSibling, i = btn.querySelector('.faq-icon'); c.classList.toggle('hidden'); const isOpen = !c.classList.contains('hidden'); i.textContent = isOpen ? '−' : '+'; btn.setAttribute('aria-expanded', isOpen) }) });
+  </script>
+</body>
+
+</html>
